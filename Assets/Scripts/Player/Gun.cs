@@ -1,6 +1,9 @@
+
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using Unity.VisualScripting;
 
 public class Gun : MonoBehaviour
 
@@ -13,6 +16,7 @@ public class Gun : MonoBehaviour
 
     public int smallDamage = 1;
     public float gunshotradius = 20f;
+    [SerializeField] private TrailRenderer bulletTrail;
 
     public ViewmodelAnimation viewmodelAnimation;
 
@@ -81,10 +85,13 @@ public class Gun : MonoBehaviour
         //damage enemies
 
         RaycastHit hit;
+        Vector3 targetPoint;
             
         if(Physics.Raycast(transform.position, transform.forward, out hit, range, raycastLayerMask))
         {  
             IDamageable damageable = hit.collider.GetComponentInParent<Enemy>();
+
+            targetPoint = hit.point;
 
             if(damageable != null)
             {
@@ -102,6 +109,12 @@ public class Gun : MonoBehaviour
                 }
             }
         }
+        else
+        {
+            targetPoint = transform.position + (transform.forward * 2500);
+        }
+        TrailRenderer trail = Instantiate(bulletTrail, transform.position, Quaternion.identity);    //bullet trail
+        StartCoroutine(SpawnTrail(trail, targetPoint));
 
         //reset timer
         nextTimeToFire = Time.time + fireRate;
@@ -123,4 +136,22 @@ public class Gun : MonoBehaviour
 
     fireCount = 0;
 }
+
+    private IEnumerator SpawnTrail(TrailRenderer Trail, Vector3 hit)
+    {
+        float time = 0;
+        Vector3 startPosition = Trail.transform.position;
+
+        while (time < .1)
+        {
+            Trail.transform.position = Vector3.Lerp(startPosition, hit, time);
+            time += Time.deltaTime / Trail.time;
+
+            yield return null;
+        }
+        Trail.transform.position = hit;
+
+        Destroy(Trail.gameObject, Trail.time);
+    }
+
 }

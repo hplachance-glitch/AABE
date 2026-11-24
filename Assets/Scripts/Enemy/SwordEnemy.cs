@@ -3,7 +3,7 @@ using UnityEngine;
 public class SwordEnemy : Enemy, IEnemyAttack
 {
     public float attackRange = 1f;
-    private int attackDamage = 2;
+    private int attackDamage = 20;
 
     [SerializeField] private AudioClip swingSound;
     private AudioSource audioSource;

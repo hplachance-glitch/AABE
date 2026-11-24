@@ -12,6 +12,8 @@ public class Door : MonoBehaviour, IInteractable
 
     private bool isOpen = false;
 
+    [SerializeField] private AudioClip Sound;
+    private AudioSource audioSource;
     Vector3 closedPosition;
     Vector3 openPosition;
 
@@ -19,6 +21,7 @@ public class Door : MonoBehaviour, IInteractable
     {
         closedPosition = transform.position;
         openPosition = closedPosition + Vector3.up * openHeight;
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void Update()
@@ -38,6 +41,7 @@ public class Door : MonoBehaviour, IInteractable
 
     private IEnumerator OpenAndCloseDoor()
     {
+        audioSource.PlayOneShot(Sound);
         isOpen = true;
         yield return MoveDoor(openPosition);
 

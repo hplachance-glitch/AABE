@@ -19,7 +19,7 @@ public class PlayerSlide : MonoBehaviour //AI CODE
     public float normalHeight = 2f;
     public float slideHeight = 1f;
 
-    private bool isSliding = false;
+    public bool isSliding = false;
     private float slideTimer;
     private Vector3 slideDirection;
     private float currentSlideSpeed;

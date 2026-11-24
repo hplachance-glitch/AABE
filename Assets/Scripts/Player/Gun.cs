@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.VisualScripting;
+using TMPro;
 
 public class Gun : MonoBehaviour
 
@@ -27,7 +28,8 @@ public class Gun : MonoBehaviour
     public EnemyManager enemyManager;
 
     private float nextTimeToFire;
-    private float fireCount = 0;
+    public int ammo = 12;
+    public TMP_Text ammoText;
 
     public AudioSource gunshotSound;
     public AudioSource reload1Sound;
@@ -38,15 +40,18 @@ public class Gun : MonoBehaviour
     private bool isReloading = false;
     private float reloadEndTime;
 
-    // TO BE IMPLEMENTED RELOAD ANIM
-    //public Animator reloadAnimation;
-
+    void Start()
+    {
+        ammoText.text = ammo + "/12";
+    }
     void Update()
     {
         if (isReloading && Time.time >= reloadEndTime)
         {
             isReloading = false;
             reload2Sound.Play();
+            ammo = 12;
+            UpdateAmmoText();
         }
 
         if (Mouse.current != null &&
@@ -58,13 +63,21 @@ public class Gun : MonoBehaviour
         {
             Fire();
         }
+
+        if (!isReloading && ammo == 0 )
+        {
+            Reload();
+        }
     }
 
     void Fire()
 
-    {      
-        fireCount++;
+    {     
+        if (ammo != 0)
+        {
+        ammo--;
         viewmodelAnimation.PlayShootAnimation();
+        UpdateAmmoText();
         // simulate gun shot
         Collider[] enemyColliders;
         enemyColliders = Physics.OverlapSphere(transform.position, gunshotradius, EnemyLayerMask);
@@ -118,10 +131,6 @@ public class Gun : MonoBehaviour
 
         //reset timer
         nextTimeToFire = Time.time + fireRate;
-
-        if (fireCount == 12)
-        {
-            Reload();
         }
     }
 
@@ -134,7 +143,6 @@ public class Gun : MonoBehaviour
     reload1Sound.Play();
     reload3Sound.PlayDelayed(0.75f);
 
-    fireCount = 0;
 }
 
     private IEnumerator SpawnTrail(TrailRenderer Trail, Vector3 hit)
@@ -152,6 +160,11 @@ public class Gun : MonoBehaviour
         Trail.transform.position = hit;
 
         Destroy(Trail.gameObject, Trail.time);
+    }
+
+    void UpdateAmmoText()
+    {
+        ammoText.text = ammo + "/12";
     }
 
 }

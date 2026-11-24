@@ -11,6 +11,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public TMP_Text healthText;
     private PlayerDamageEffect damageEffects;
+     private PlayerHealEffect healEffects;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +20,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         health = maxHealth;
         healthText.text = health.ToString();
         damageEffects = GetComponent<PlayerDamageEffect>();
+        healEffects = GetComponent<PlayerHealEffect>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -39,6 +42,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public void Heal(int healAmount)
     {
         audioSource.PlayOneShot(healSound);
+        healEffects.PlayHealEffects();
         if ((health + healAmount) >= maxHealth)
         {
             health = maxHealth;

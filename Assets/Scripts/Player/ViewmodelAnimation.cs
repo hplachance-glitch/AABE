@@ -45,6 +45,7 @@ public class ViewmodelAnimation : MonoBehaviour
     // Call this to play the sliding animation
     public void PlaySlideAnimation()
     {
+        if (animationFrames == Reloadframes) return;
         animationFrames = slideframes;
         PlayCustomAnimation();
     }
@@ -80,6 +81,7 @@ public class ViewmodelAnimation : MonoBehaviour
                 }
                 else
                 {
+                    animationFrames = null;
                     yield break; // Stop the coroutine if not looping[cite: 2]
                 }
             }

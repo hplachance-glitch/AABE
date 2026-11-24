@@ -279,8 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15ebb61e2409842ce85b149593f10e3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  healAmount: 5
-  rotationSpeed: 50
+  healAmount: 50
   floatSpeed: 2
   floatHeight: 0.1
   startPosition: {x: 0, y: 0, z: 0}

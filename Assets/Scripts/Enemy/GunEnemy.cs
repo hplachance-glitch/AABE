@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class GunEnemy : Enemy, IEnemyAttack
 {
     public float attackRange = 15f;
-    private int attackDamage = 5;
+    private int attackDamage = 50;
 
     public Transform gunPoint;
     [SerializeField] private AudioClip shootSound;

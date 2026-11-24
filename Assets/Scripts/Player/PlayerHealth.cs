@@ -6,6 +6,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     public int maxHealth;
     private int health;
+    [SerializeField] private AudioClip healSound;
+    private AudioSource audioSource;
 
     public TMP_Text healthText;
     private PlayerDamageEffect damageEffects;
@@ -16,6 +18,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         health = maxHealth;
         healthText.text = health.ToString();
         damageEffects = GetComponent<PlayerDamageEffect>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void TakeDamage(int damage)
@@ -35,6 +38,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void Heal(int healAmount)
     {
+        audioSource.PlayOneShot(healSound);
         if ((health + healAmount) >= maxHealth)
         {
             health = maxHealth;

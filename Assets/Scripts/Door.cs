@@ -1,4 +1,5 @@
 using System.Collections;
+using NUnit.Framework;
 using UnityEngine;
 
 public class Door : MonoBehaviour, IInteractable
@@ -10,6 +11,7 @@ public class Door : MonoBehaviour, IInteractable
     public float openDuration = 3f;
     public float openDistance = 3f;
 
+    public bool isLocked = false;
     private bool isOpen = false;
 
     [SerializeField] private AudioClip Sound;
@@ -35,6 +37,17 @@ public class Door : MonoBehaviour, IInteractable
     {
         if (!isOpen)
         {
+            if (isLocked)
+            {
+                if (!Keycard.hasKeycard)
+                {
+                    return;
+                }
+                
+                isLocked = false;
+                Keycard.RemoveKeycard();
+            }
+
             StartCoroutine(OpenAndCloseDoor());
         }
     }

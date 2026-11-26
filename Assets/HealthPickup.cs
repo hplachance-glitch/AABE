@@ -23,7 +23,10 @@ public class HealthPickup : MonoBehaviour, IInteractable
     void OnTriggerEnter(Collider other)
     {
         playerHealth = other.GetComponentInParent<PlayerHealth>();
-        Interact();
+        if (playerHealth != null)
+        {
+            Interact();
+        }
     }
 
     public void Interact()

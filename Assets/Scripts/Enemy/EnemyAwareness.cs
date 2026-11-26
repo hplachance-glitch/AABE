@@ -37,8 +37,6 @@ public class EnemyAwareness : MonoBehaviour
                 out RaycastHit hit, direction.magnitude,
                 ~0, QueryTriggerInteraction.Ignore))
             {
-                Debug.Log("Enemy sees: " + hit.collider.name);
-
                 // Only detect the player if the first object hit is the player
                 if (hit.collider.GetComponentInParent<PlayerMove>() != null)
                 {
@@ -46,11 +44,6 @@ public class EnemyAwareness : MonoBehaviour
                 }
             }
 
-            Debug.DrawRay(
-                sightPosition,
-                direction,
-                IsAggro ? Color.green : Color.red
-            );
         }
     }
 }

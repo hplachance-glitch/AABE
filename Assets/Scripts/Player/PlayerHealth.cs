@@ -6,12 +6,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     public int maxHealth;
     private int health;
-    [SerializeField] private AudioClip healSound;
+    public AudioClip healSound;
     private AudioSource audioSource;
 
     public TMP_Text healthText;
     private PlayerDamageEffect damageEffects;
-     private PlayerHealEffect healEffects;
+    private PlayerHealEffect healEffects;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,6 +19,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         health = maxHealth;
         healthText.text = health.ToString();
+
         damageEffects = GetComponent<PlayerDamageEffect>();
         healEffects = GetComponent<PlayerHealEffect>();
         audioSource = GetComponent<AudioSource>();

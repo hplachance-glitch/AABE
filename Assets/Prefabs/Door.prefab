@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 4551924127824905454}
   - component: {fileID: 4775407027576554684}
   - component: {fileID: -695577780853738631}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Door
-  m_TagString: Untagged
+  m_TagString: Door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -128,9 +128,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 0}
   openSpeed: 2
-  openHeight: 3.5
+  openHeight: 3
   openDuration: 5
   openDistance: 4
+  isLocked: 0
   Sound: {fileID: 8300000, guid: f37fc1481f4d9384198ce2e80ac95c08, type: 3}
 --- !u!82 &-695577780853738631
 AudioSource:

@@ -28,7 +28,7 @@ public class Gun : MonoBehaviour
     public EnemyManager enemyManager;
 
     private float nextTimeToFire;
-    public int ammo = 12;
+    public int ammo = 0;
     public TMP_Text ammoText;
 
     public AudioSource gunshotSound;
@@ -67,6 +67,11 @@ public class Gun : MonoBehaviour
         if (!isReloading && ammo == 0 )
         {
             Reload();
+        }
+
+        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame && !isReloading)
+        {
+            Reload(); 
         }
     }
 

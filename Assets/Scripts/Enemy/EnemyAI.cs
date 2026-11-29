@@ -12,7 +12,10 @@ public class EnemyAI : MonoBehaviour
 
     private Enemy enemy;
 
-    public float attackCooldown = 1.5f;
+    private float attackCooldown = 1.5f;
+    private float attackDelay;
+    private bool isAttackQueued;
+    private float delayedAttackTime;
     private float nextAttackTime;
     private float stoppingDistance;
 
@@ -26,10 +29,12 @@ public class EnemyAI : MonoBehaviour
         if (GetComponent<SwordEnemy>() != null)
         {
             stoppingDistance = 1;
+            attackDelay = 0.1f;
         }
         else if (GetComponent<GunEnemy>() != null)
         {
             stoppingDistance = 3;
+            attackDelay = 1f;
         }
 
         enemyNavMeshAgent.stoppingDistance = stoppingDistance;
@@ -46,16 +51,24 @@ public class EnemyAI : MonoBehaviour
             enemyNavMeshAgent.SetDestination(playersTransform.position);
             float distance = Vector3.Distance(transform.position, playersTransform.position);
 
-            if (distance <= enemyAttack.AttackRange && Time.time >= nextAttackTime)
+            if (!isAttackQueued && distance <= enemyAttack.AttackRange && Time.time >= nextAttackTime)
+            {
+                enemy.PlayAttackAnimation();
+                isAttackQueued = true;
+                delayedAttackTime = Time.time + attackDelay;
+                nextAttackTime = Time.time + attackCooldown;
+            }
+
+            if (isAttackQueued && Time.time >= delayedAttackTime)
             {
                 enemyAttack.Attack(playersTransform);
-                enemy.PlayAttackAnimation();
-                nextAttackTime = Time.time + attackCooldown;
+                isAttackQueued = false;
             }
         }
 
         else
         {
+            isAttackQueued = false;
             enemyNavMeshAgent.SetDestination(transform.position);
         } 
     }

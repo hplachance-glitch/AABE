@@ -19,8 +19,16 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         spriteAnim = GetComponentInChildren<Animator>();
         alignToPlayer = GetComponentInChildren<AlignToPlayer>();
-
         enemyManager = FindAnyObjectByType<EnemyManager>();
+
+        if (GetComponent<SwordEnemy>() != null)
+        {
+            enemeyHealth = 3;
+        }
+        else if (GetComponent<GunEnemy>() != null)
+        {
+            enemeyHealth = 2;
+        }
     }
 
     void Update()

@@ -53,7 +53,7 @@ public class PlayerSlide : MonoBehaviour //AI CODE
             // Only end the slide if the button is released AND the minimum time has passed
             if (wantsToStandUp && timeInSlide >= minSlideTime)
             {
-                if (!Physics.Raycast(transform.position, Vector3.up, out RaycastHit hit, 5f))
+                if (!Physics.Raycast(transform.position, Vector3.up, out RaycastHit hit, 2.25f))
                 {
                     EndSlide();
                 }

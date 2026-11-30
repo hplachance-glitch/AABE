@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+//AI CODE
 public class ImageFader : MonoBehaviour
 {
     public Image targetImage;

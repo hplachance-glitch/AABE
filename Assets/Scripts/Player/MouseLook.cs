@@ -5,7 +5,6 @@ public class MouseLook : MonoBehaviour
 {
     private PlayerInput playerInput;
 
-    public float sensitivity = 1.5f;
     public float smoothing = 1.5f;
 
     private float xMousePos;
@@ -19,8 +18,11 @@ public class MouseLook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+
     void Update()
     {
+        if (PauseMenu.IsPaused) return;
+
         GetInput();
         ModifyInput();
         MovePlayer();
@@ -35,7 +37,7 @@ public class MouseLook : MonoBehaviour
 
     void ModifyInput()
     {
-        xMousePos *= sensitivity * smoothing;
+        xMousePos *= PauseMenu.MouseSensitivity * smoothing;
         smoothedMousePos = Mathf.Lerp(smoothedMousePos, xMousePos, 1f / smoothing);
     }
 

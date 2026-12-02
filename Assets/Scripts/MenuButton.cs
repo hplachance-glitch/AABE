@@ -1,3 +1,6 @@
+/**
+Handles UI button interactions. Loads a specified scene by name.
+**/
 using UnityEngine;
 using UnityEngine.SceneManagement;
 

@@ -48,7 +48,7 @@ public class GunEnemy : Enemy, IEnemyAttack
         Vector3 targetPoint;
 
         // cast a ray towards target to detect the first object hit (checks that raycast hits an object)
-        if(Physics.Raycast(gunPoint.position, direction.normalized, out hit, attackRange, raycastLayerMask, QueryTriggerInteraction.Ignore))
+        if(Physics.Raycast(gunPoint.position, direction.normalized, out hit, attackRange, raycastLayerMask))
         {
             // get the IDamagable from the hit object
             IDamageable playerHealth = hit.collider.GetComponentInParent<IDamageable>();

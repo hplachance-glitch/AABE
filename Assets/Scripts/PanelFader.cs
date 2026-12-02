@@ -1,3 +1,8 @@
+/**
+Controls the timed fade-out of a UI panel using a CanvasGroup.
+Keeps the panel visible for a specified duration before gradually
+reducing its opacity and deactivating it once the transition is complete.
+**/
 using System.Collections;
 using UnityEngine;
 

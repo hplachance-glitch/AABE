@@ -246,9 +246,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAwareness
   IsAggro: 0
   awarenessRadius: 25
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &6839747297731435468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,7 +258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78a61c29e8eb1f2468382bd6578d2101, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  attackCooldown: 1.5
+  isStationary: 0
 --- !u!114 &4770097150603894671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,7 +275,7 @@ MonoBehaviour:
   Corpse: {fileID: 4848465626773143952, guid: 3a26ca644a36f6645a650fcae9e7c54b, type: 3}
   IsDead: 0
   Blood: {fileID: 7197018725138441370, guid: 942de8b2c321f854ab80d51ccc1e2ded, type: 3}
-  attackRange: 10
+  attackRange: 20
   gunPoint: {fileID: 4228180445355383646}
   shootSound: {fileID: 8300000, guid: 2fa258801df15794a8fdc4338d0ad9fe, type: 3}
   bulletTrail: {fileID: 5493700650352668520, guid: 96d6b1ffb88ee0a439a786ffbf2b43c7, type: 3}

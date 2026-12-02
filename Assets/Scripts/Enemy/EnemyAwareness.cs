@@ -14,13 +14,13 @@ public class EnemyAwareness : MonoBehaviour
     private Transform playersTransform;
 
 
-    //
+    // find player and store their position for tracking
     void Start()
     {
         playersTransform = FindAnyObjectByType<PlayerMove>().transform;
     }
 
-    // Update is called once per frame
+    // skip rest of checks if enemy is already aware of player
     void Update()
     {
         if (IsAggro)
@@ -28,14 +28,18 @@ public class EnemyAwareness : MonoBehaviour
             return;
         }
 
+        // calculate distance between enemy and player
         float dis = Vector3.Distance(transform.position, playersTransform.position);
 
         // AI GENERATED
+        // checks if player is within awarness radius
         if (dis < awarenessRadius)
         {
+            // offset the position vertically to account for player height 
             Vector3 sightPosition = transform.position + Vector3.up * 1.5f;
             Vector3 playerPosition = playersTransform.position + Vector3.up * 1f;
 
+            // calculate the direction and distance of detection raycast
             Vector3 direction = playerPosition - sightPosition;
 
             // Check what the enemy sees first
@@ -49,7 +53,7 @@ public class EnemyAwareness : MonoBehaviour
                     IsAggro = true;
                 }
             }
-
         }
+        // END AI GENERATION
     }
 }

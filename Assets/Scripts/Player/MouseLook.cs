@@ -1,3 +1,8 @@
+/**
+Controls the player's horizontal rotation using mouse input.
+Applies adjustable sensitivity and smoothing to reduce abrupt
+movements and disables rotation while the game is paused.
+**/
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,15 +10,19 @@ public class MouseLook : MonoBehaviour
 {
     private PlayerInput playerInput;
 
+    // controls smoothing amount for mouse movement
     public float smoothing = 1.5f;
 
+    // stores raw and smoothed mouse input
     private float xMousePos;
     private float smoothedMousePos;
 
+    // stores player's accumulated horizontal rotation
     private float currentLookingPos;
 
     void Start()
     {
+        
         playerInput = GetComponent<PlayerInput>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

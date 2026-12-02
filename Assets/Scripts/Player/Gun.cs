@@ -122,7 +122,7 @@ public class Gun : MonoBehaviour
             Vector3 targetPoint;
                 
             // casts raycast in direction gun facing, detects first object hit
-            if(Physics.Raycast(transform.position, transform.forward, out hit, range, raycastLayerMask))
+            if(Physics.Raycast(transform.position, transform.forward, out hit, range, raycastLayerMask, QueryTriggerInteraction.Ignore))
             {  
                 // gets idamagable component from raycast target
                 IDamageable damageable = hit.collider.GetComponentInParent<Enemy>();

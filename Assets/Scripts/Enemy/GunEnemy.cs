@@ -14,6 +14,8 @@ public class GunEnemy : Enemy, IEnemyAttack
     public float attackRange = 15f;
     private int attackDamage = 50;
 
+    public LayerMask raycastLayerMask;
+
     // starting point of enemy shooting raycast
     public Transform gunPoint;
 
@@ -46,7 +48,7 @@ public class GunEnemy : Enemy, IEnemyAttack
         Vector3 targetPoint;
 
         // cast a ray towards target to detect the first object hit (checks that raycast hits an object)
-        if(Physics.Raycast(gunPoint.position, direction.normalized, out hit, attackRange))
+        if(Physics.Raycast(gunPoint.position, direction.normalized, out hit, attackRange, raycastLayerMask, QueryTriggerInteraction.Ignore))
         {
             // get the IDamagable from the hit object
             IDamageable playerHealth = hit.collider.GetComponentInParent<IDamageable>();
@@ -64,7 +66,7 @@ public class GunEnemy : Enemy, IEnemyAttack
         else
         {
             // extend bullet trail if the raycast hits nothing
-            targetPoint = transform.position + (transform.forward * 2500);
+            targetPoint = gunPoint.position + direction.normalized * attackRange;
         }
         // creates visual of bullet's path
         TrailRenderer trail = Instantiate(bulletTrail, transform.position, Quaternion.identity);    //bullet trail

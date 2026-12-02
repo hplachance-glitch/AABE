@@ -6794,7 +6794,7 @@ MonoBehaviour:
   viewmodelAnimation: {fileID: 399878615}
   raycastLayerMask:
     serializedVersion: 2
-    m_Bits: 257
+    m_Bits: 640
   EnemyLayerMask:
     serializedVersion: 2
     m_Bits: 512

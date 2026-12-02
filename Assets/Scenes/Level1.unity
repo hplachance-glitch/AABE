@@ -3627,19 +3627,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: -0.25881928
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.9659258
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3647,7 +3647,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 210
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -17924,7 +17924,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.79335356
+      value: -0.70710635
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.x
@@ -17932,7 +17932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.6087612
+      value: 0.70710725
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.z
@@ -17944,7 +17944,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 75
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -23241,7 +23241,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.50000054
+      value: -0.70710677
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.x
@@ -23249,7 +23249,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.86602515
+      value: 0.7071069
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalRotation.z
@@ -23261,7 +23261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 120
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: e6435e6346cb1c24f8aa7d4a42d5d220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -29004,7 +29004,7 @@ MonoBehaviour:
   viewmodelAnimation: {fileID: 1699440783}
   raycastLayerMask:
     serializedVersion: 2
-    m_Bits: 257
+    m_Bits: 385
   EnemyLayerMask:
     serializedVersion: 2
     m_Bits: 512

@@ -1,14 +1,22 @@
+/**
+Detects the player within a specified radius when there is
+a clear line of sight. Maintains awareness after detection,
+even if the player moves behind an obstacle.
+**/
 using UnityEngine;
 
 public class EnemyAwareness : MonoBehaviour
 {
+    // sets variable
     public bool IsAggro;
     public float awarenessRadius;
+
+    // specifies the layer that blocks player sight
     public LayerMask obstacleLayer;
     private Transform playersTransform;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //
     void Start()
     {
         playersTransform = FindAnyObjectByType<PlayerMove>().transform;
@@ -22,7 +30,7 @@ public class EnemyAwareness : MonoBehaviour
             return;
         }
 
-        var dis = Vector3.Distance(transform.position, playersTransform.position);
+        float dis = Vector3.Distance(transform.position, playersTransform.position);
 
         // AI GENERATED
         if (dis < awarenessRadius)
@@ -35,7 +43,7 @@ public class EnemyAwareness : MonoBehaviour
             // Check what the enemy sees first
             if (Physics.Raycast(sightPosition, direction.normalized,
                 out RaycastHit hit, direction.magnitude,
-                ~0, QueryTriggerInteraction.Ignore))
+                obstacleLayer, QueryTriggerInteraction.Ignore))
             {
                 // Only detect the player if the first object hit is the player
                 if (hit.collider.GetComponentInParent<PlayerMove>() != null)

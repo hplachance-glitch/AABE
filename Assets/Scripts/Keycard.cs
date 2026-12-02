@@ -45,7 +45,7 @@ public class Keycard : MonoBehaviour, IInteractable
         activeIcon.SetActive(true);
         audioSource.PlayOneShot(sound);
 
-        Destroy();
+        StartCoroutine(Destroy());
     }
 
     public static void RemoveKeycard()
@@ -61,7 +61,7 @@ public class Keycard : MonoBehaviour, IInteractable
     }
         private IEnumerator Destroy()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
 
         Destroy(gameObject);
     }

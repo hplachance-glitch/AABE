@@ -276,6 +276,9 @@ MonoBehaviour:
   IsDead: 0
   Blood: {fileID: 7197018725138441370, guid: 942de8b2c321f854ab80d51ccc1e2ded, type: 3}
   attackRange: 12
+  raycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 385
   gunPoint: {fileID: 4228180445355383646}
   shootSound: {fileID: 8300000, guid: 2fa258801df15794a8fdc4338d0ad9fe, type: 3}
   bulletTrail: {fileID: 5493700650352668520, guid: 96d6b1ffb88ee0a439a786ffbf2b43c7, type: 3}

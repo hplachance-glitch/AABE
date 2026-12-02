@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerSlide : MonoBehaviour //AI CODE
+//AI CODE Generated but reviewed and understood
+public class PlayerSlide : MonoBehaviour 
 {
     private CharacterController myCC;
     private PlayerInput playerInput;

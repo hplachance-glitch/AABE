@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-// AI CODE
+//AI CODE Generated but reviewed and understood
 public class PauseMenu : MonoBehaviour
 {
     [Header("UI References")]

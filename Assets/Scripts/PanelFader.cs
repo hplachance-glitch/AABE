@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
-//AI CODE
+
+//AI CODE Generated but reviewed and understood
 public class PanelFader : MonoBehaviour
 {
     public CanvasGroup panel;

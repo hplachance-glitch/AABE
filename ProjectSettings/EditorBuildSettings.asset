@@ -12,8 +12,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Level1.unity
     guid: db78291672945334097ea28eaae50c89
   - enabled: 1
-    path: Assets/Scenes/WillowScene.unity
-    guid: 5b29166ac4dcb4ca0ae9ce0c59ebd54b
+    path: Assets/Scenes/Level2.unity
+    guid: 889643d256d5e4618bb7de3fb7ea268e
+  - enabled: 1
+    path: Assets/Scenes/EndCredits.unity
+    guid: ebf6721d83514b4428d4853a0affc8fd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

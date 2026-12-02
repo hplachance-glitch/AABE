@@ -15941,7 +15941,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 120.75, y: -20}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 358.5, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &987304099
@@ -18321,6 +18321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b64e47175b4aed44cac11694d9f4d4cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSlide
+  slideSound: {fileID: 0}
   viewmodelAnimation: {fileID: 399878615}
   slideForce: 15
   slideDuration: 0.5

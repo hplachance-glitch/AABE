@@ -8,6 +8,8 @@ public class PlayerSlide : MonoBehaviour
     private PlayerInput playerInput;
     private PlayerMove playerMove;
     
+    public AudioClip slideSound;
+    private AudioSource audioSource;
     public ViewmodelAnimation viewmodelAnimation;
 
     [Header("Slide Physics")]
@@ -38,6 +40,7 @@ public class PlayerSlide : MonoBehaviour
         myCC = GetComponent<CharacterController>();
         playerInput = GetComponent<PlayerInput>();
         playerMove = GetComponent<PlayerMove>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -57,6 +60,7 @@ public class PlayerSlide : MonoBehaviour
                 if (!Physics.Raycast(transform.position, Vector3.up, out RaycastHit hit, 2f))
                 {
                     EndSlide();
+                    audioSource.PlayOneShot(slideSound);
                 }
             }
         }

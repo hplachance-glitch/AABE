@@ -6794,7 +6794,7 @@ MonoBehaviour:
   viewmodelAnimation: {fileID: 399878615}
   raycastLayerMask:
     serializedVersion: 2
-    m_Bits: 640
+    m_Bits: 385
   EnemyLayerMask:
     serializedVersion: 2
     m_Bits: 512
@@ -23064,7 +23064,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -65.5, y: -43}
-  m_SizeDelta: {x: 105, y: 105}
+  m_SizeDelta: {x: 125, y: 125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &1383753797 stripped
 Transform:

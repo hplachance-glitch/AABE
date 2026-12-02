@@ -18,6 +18,8 @@ public class Door : MonoBehaviour, IInteractable
     public float openDistance = 3f;
 
     public bool isLocked = false;
+
+    public bool isTrap = false;
     private bool isOpen = false;
 
     private bool hasShownMessage = false;
@@ -35,6 +37,11 @@ public class Door : MonoBehaviour, IInteractable
         closedPosition = transform.position;
         openPosition = closedPosition + Vector3.up * openHeight;
         audioSource = GetComponent<AudioSource>();
+
+        if (isTrap == true)
+        {
+            isLocked = true;
+        }
     }
 
     public void Update()
@@ -101,6 +108,12 @@ public class Door : MonoBehaviour, IInteractable
         }
 
         transform.position = position;
+    }
+
+    public void TriggerTrap()
+    {
+            isLocked = false; 
+            StartCoroutine(OpenAndCloseDoor());
     }
 
     // AI Generated

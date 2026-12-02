@@ -245,9 +245,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAwareness
   IsAggro: 0
   awarenessRadius: 25
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &4518322890462638168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,7 +257,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78a61c29e8eb1f2468382bd6578d2101, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  attackCooldown: 1.5
+  isStationary: 0
 --- !u!195 &4145262300576403578
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -274,7 +271,7 @@ NavMeshAgent:
   m_Speed: 15
   m_Acceleration: 100
   avoidancePriority: 50
-  m_AngularSpeed: 100
+  m_AngularSpeed: 75
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1

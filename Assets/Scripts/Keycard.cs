@@ -29,6 +29,7 @@ public class Keycard : MonoBehaviour, IInteractable
     {
         startPosition = transform.position;
         audioSource = GetComponent<AudioSource>();
+        hasKeycard = false;
     }
 
     void Update()

@@ -1,10 +1,16 @@
 using System.Collections;
 using NUnit.Framework;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Door : MonoBehaviour, IInteractable
 {
     [SerializeField] private Transform player;
+    [SerializeField] private TMP_Text lockedDoorText;
+
+    public float displayTime = 1.5f;
+    public float fadeTime = 0.2f;
 
     public float openSpeed = 2f;
     public float openHeight = 3f;
@@ -14,8 +20,13 @@ public class Door : MonoBehaviour, IInteractable
     public bool isLocked = false;
     private bool isOpen = false;
 
+    private bool hasShownMessage = false;
+
     [SerializeField] private AudioClip Sound;
+    [SerializeField] private AudioClip lockedSound;
+    [SerializeField] private AudioClip unlockSound;
     private AudioSource audioSource;
+
     Vector3 closedPosition;
     Vector3 openPosition;
 
@@ -32,7 +43,12 @@ public class Door : MonoBehaviour, IInteractable
         {
             Interact();
         }
+        else
+        {
+            hasShownMessage = false;
+        }
     }
+
     public void Interact()
     {
         if (!isOpen)
@@ -41,9 +57,19 @@ public class Door : MonoBehaviour, IInteractable
             {
                 if (!Keycard.hasKeycard)
                 {
+                    if (!hasShownMessage && !lockedDoorText.gameObject.activeSelf)
+                    {
+                        hasShownMessage = true;
+                        audioSource.PlayOneShot(lockedSound);
+
+                        StartCoroutine(ShowLockedMessage());
+                    }
+                    
                     return;
                 }
                 
+                audioSource.PlayOneShot(unlockSound);
+
                 isLocked = false;
                 Keycard.RemoveKeycard();
             }
@@ -77,5 +103,33 @@ public class Door : MonoBehaviour, IInteractable
         transform.position = position;
     }
 
+    // AI Generated
+    private IEnumerator ShowLockedMessage()
+    {
+        lockedDoorText.alpha = 0;
+        lockedDoorText.gameObject.SetActive(true);
 
+        // Fade in
+        while (lockedDoorText.alpha < 1)
+        {
+            lockedDoorText.alpha = Mathf.MoveTowards(
+                lockedDoorText.alpha, 1, Time.deltaTime / fadeTime);
+
+            yield return null;
+        }
+
+        // Display message
+        yield return new WaitForSeconds(displayTime);
+
+        // Fade out
+        while (lockedDoorText.alpha > 0)
+        {
+            lockedDoorText.alpha = Mathf.MoveTowards(
+                lockedDoorText.alpha, 0, Time.deltaTime / fadeTime);
+
+            yield return null;
+        }
+
+        lockedDoorText.gameObject.SetActive(false);
+    }
 }

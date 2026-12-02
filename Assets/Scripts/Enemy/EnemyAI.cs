@@ -19,6 +19,8 @@ public class EnemyAI : MonoBehaviour
     private float nextAttackTime;
     private float stoppingDistance;
 
+    [SerializeField] private bool isStationary = false;
+
     private void Start()
     {
         enemy = GetComponent<Enemy>();
@@ -44,11 +46,28 @@ public class EnemyAI : MonoBehaviour
     private void Update()
     {
         bool attacking = enemy.IsAttacking();
-        enemyNavMeshAgent.isStopped = attacking;
+        enemyNavMeshAgent.isStopped = attacking || isStationary;
 
         if (enemyAwareness.IsAggro)
         {
-            enemyNavMeshAgent.SetDestination(playersTransform.position);
+
+            // AI GENERATED
+            if (!isStationary)
+            {
+                enemyNavMeshAgent.SetDestination(playersTransform.position);
+            }
+            else
+            {
+                // Face the player without moving
+                Vector3 direction = playersTransform.position - transform.position;
+                direction.y = 0;
+
+                if (direction.sqrMagnitude > 0.001f)
+                {
+                    transform.rotation = Quaternion.LookRotation(direction);
+                }
+            }
+
             float distance = Vector3.Distance(transform.position, playersTransform.position);
 
             if (!isAttackQueued && distance <= enemyAttack.AttackRange && Time.time >= nextAttackTime)
@@ -69,7 +88,10 @@ public class EnemyAI : MonoBehaviour
         else
         {
             isAttackQueued = false;
-            enemyNavMeshAgent.SetDestination(transform.position);
+            if (!isStationary)
+            {
+                enemyNavMeshAgent.SetDestination(transform.position);
+            }
         } 
     }
     

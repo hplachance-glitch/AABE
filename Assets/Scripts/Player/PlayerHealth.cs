@@ -1,15 +1,17 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
+    [SerializeField] private Slider healthBar;
+
     public int maxHealth;
     private int health;
     public AudioClip healSound;
     private AudioSource audioSource;
 
-    public TMP_Text healthText;
     private PlayerDamageEffect damageEffects;
     private PlayerHealEffect healEffects;
     
@@ -18,7 +20,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     void Start()
     {
         health = maxHealth;
-        healthText.text = health.ToString();
+
+        healthBar.minValue = 0;
+        healthBar.maxValue = maxHealth;
+        healthBar.wholeNumbers = true;
+
+        UpdateHealthBar();
 
         damageEffects = GetComponent<PlayerDamageEffect>();
         healEffects = GetComponent<PlayerHealEffect>();
@@ -29,7 +36,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         health -= damage;
 
-        UpdateHealthText();
+        UpdateHealthBar();
 
         damageEffects.PlayDamageEffects();
 
@@ -47,17 +54,17 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if ((health + healAmount) >= maxHealth)
         {
             health = maxHealth;
-            UpdateHealthText();
+            UpdateHealthBar();
         }
         else
         {
             health += healAmount;
-            UpdateHealthText();
+            UpdateHealthBar();
         }
     }
 
-    void UpdateHealthText()
+    void UpdateHealthBar()
     {
-        healthText.text = health.ToString();
+        healthBar.value = health;
     }
 }

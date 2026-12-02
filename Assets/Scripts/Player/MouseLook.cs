@@ -22,14 +22,17 @@ public class MouseLook : MonoBehaviour
 
     void Start()
     {
-        
+        // retrieve component for player input
         playerInput = GetComponent<PlayerInput>();
+
+        // lock and hide cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     void Update()
     {
+        // disable when paused
         if (PauseMenu.IsPaused) return;
 
         GetInput();
@@ -37,6 +40,7 @@ public class MouseLook : MonoBehaviour
         MovePlayer();
     }
 
+    // read player horizontal movement from input action
     void GetInput()
     {
         Vector2 input = playerInput.actions["Look"].ReadValue<Vector2>();
@@ -44,12 +48,14 @@ public class MouseLook : MonoBehaviour
         xMousePos = input.x;
     }
 
+    // adjust input according to sensitivity settings
     void ModifyInput()
     {
         xMousePos *= PauseMenu.MouseSensitivity * smoothing;
         smoothedMousePos = Mathf.Lerp(smoothedMousePos, xMousePos, 1f / smoothing);
     }
 
+    // accumulates horizontal movement and applies rotation around player's vertical axis
     void MovePlayer()
     {
         currentLookingPos += smoothedMousePos;

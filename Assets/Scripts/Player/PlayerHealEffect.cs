@@ -5,24 +5,30 @@ using UnityEngine.UI;
 
 public class PlayerHealEffect : MonoBehaviour
 {
+    // visual feedback
     public Image damageOverlay;
 
+    // controls duration and opacity of flash
     public float flashDuration = 0.3f;
     public float flashAlpha = 0.35f;
 
+    // coroutine of both
     private Coroutine flashCoroutine;
     private Coroutine shakeCoroutine;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
+        // initialize heal overly as transparent until player takes damage
         Color color = damageOverlay.color;
         color.a = 0f;
         damageOverlay.color = color;
     }
 
+    // restarts heal effects when player interacts with health pickup, cancels previous effects
     public void PlayHealEffects()
     {
+        
         if (flashCoroutine != null)
         {
             StopCoroutine(flashCoroutine);
@@ -33,9 +39,11 @@ public class PlayerHealEffect : MonoBehaviour
             StopCoroutine(shakeCoroutine);
         }
 
+        // starts heal flash
         flashCoroutine = StartCoroutine(HealFlash());
     }
 
+    // displays overlay and gradually fades it
     IEnumerator HealFlash()
     {
         Color color = damageOverlay.color;
@@ -44,6 +52,8 @@ public class PlayerHealEffect : MonoBehaviour
 
         float elapsed = 0f;
 
+        // AI GENERATED
+        // loop to gradually reduce opacity
         while (elapsed < flashDuration)
         {
             elapsed += Time.deltaTime;
@@ -59,8 +69,10 @@ public class PlayerHealEffect : MonoBehaviour
             yield return null;
         }
 
+        // sets overlay to transparent once effects finish
         color.a = 0f;
         damageOverlay.color = color;
         flashCoroutine = null;
     }
+    // END AI GENERATION
 }

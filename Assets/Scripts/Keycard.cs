@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System.Collections;
 using Unity.Multiplayer.Center.Common.Analytics;
 using UnityEngine;
 
@@ -8,6 +9,9 @@ public class Keycard : MonoBehaviour, IInteractable
 
     public GameObject keycardIcon;
     private static GameObject activeIcon;
+
+    public AudioClip sound;
+    private AudioSource audioSource;
 
     public float floatSpeed = 2f;
     public float floatHeight = 0.2f;
@@ -19,6 +23,7 @@ public class Keycard : MonoBehaviour, IInteractable
     void Start()
     {
         startPosition = transform.position;
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -38,8 +43,9 @@ public class Keycard : MonoBehaviour, IInteractable
         hasKeycard = true;
         activeIcon = keycardIcon;
         activeIcon.SetActive(true);
+        audioSource.PlayOneShot(sound);
 
-        Destroy(gameObject);
+        Destroy();
     }
 
     public static void RemoveKeycard()
@@ -52,5 +58,11 @@ public class Keycard : MonoBehaviour, IInteractable
         }
 
         activeIcon = null;
+    }
+        private IEnumerator Destroy()
+    {
+        yield return new WaitForSeconds(2f);
+
+        Destroy(gameObject);
     }
 }

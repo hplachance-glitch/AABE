@@ -46,7 +46,7 @@ public class EnemyAI : MonoBehaviour
         if (GetComponent<SwordEnemy>() != null)
         {
             stoppingDistance = 1;
-            attackDelay = 0.1f;
+            attackDelay = 0.2f;
         }
         else if (GetComponent<GunEnemy>() != null)
         {

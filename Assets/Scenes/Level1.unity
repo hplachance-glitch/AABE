@@ -5313,7 +5313,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.083333336
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: f4caed2e40f34324b9fcf8b7e2e53b1c, type: 2}
+  m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
 --- !u!65 &301923190
 BoxCollider:
@@ -7906,7 +7906,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.083333336
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: 3f9b3df9d1b1b674dac7794fb2cf563f, type: 2}
   m_BuildHeightMesh: 0
 --- !u!65 &484241248
 BoxCollider:
@@ -9325,7 +9325,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.083333336
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 3b4052a8a99525d4e971aeebfe61520d, type: 2}
+  m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
 --- !u!64 &543448138
 MeshCollider:
@@ -19064,6 +19064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Keycard
   keycardIcon: {fileID: 1072712923}
+  sound: {fileID: 8300000, guid: f6419c326491e1a4ca361549077c1efa, type: 3}
   floatSpeed: 2
   floatHeight: 0.2
   rotationSpeed: 50
@@ -30478,11 +30479,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 732308178435618399, guid: 125e6d48969ccb3438e1402e86a4a17b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.25
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: 125e6d48969ccb3438e1402e86a4a17b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 134.90532
+      value: 134.96782
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: 125e6d48969ccb3438e1402e86a4a17b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -32437,11 +32438,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 732308178435618399, guid: 125e6d48969ccb3438e1402e86a4a17b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.25
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: 125e6d48969ccb3438e1402e86a4a17b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 142.96782
+      value: 143.03032
       objectReference: {fileID: 0}
     - target: {fileID: 732308178435618399, guid: 125e6d48969ccb3438e1402e86a4a17b, type: 3}
       propertyPath: m_LocalPosition.y

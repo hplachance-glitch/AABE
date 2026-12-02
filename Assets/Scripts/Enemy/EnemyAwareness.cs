@@ -11,8 +11,6 @@ public class EnemyAwareness : MonoBehaviour
     public bool IsAggro;
     public float awarenessRadius;
 
-    // specifies the layer that blocks player sight
-    public LayerMask obstacleLayer;
     private Transform playersTransform;
 
 
@@ -43,7 +41,7 @@ public class EnemyAwareness : MonoBehaviour
             // Check what the enemy sees first
             if (Physics.Raycast(sightPosition, direction.normalized,
                 out RaycastHit hit, direction.magnitude,
-                obstacleLayer, QueryTriggerInteraction.Ignore))
+                ~0, QueryTriggerInteraction.Ignore))
             {
                 // Only detect the player if the first object hit is the player
                 if (hit.collider.GetComponentInParent<PlayerMove>() != null)

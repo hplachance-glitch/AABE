@@ -1,3 +1,9 @@
+/**
+Manages the player's weapon viewmodel animations by displaying
+sequences of textures through a RawImage component. Supports shooting,
+reloading, and sliding animations using coroutines to control frame
+timing, animation transitions, and looping behavior.
+**/
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,19 +12,23 @@ using UnityEngine.UI;
 public class ViewmodelAnimation : MonoBehaviour
 {
     [Header("References")]
-    public RawImage targetRawImage; // Drag your RawImage UI component here[cite: 2]
+    // raw image UI component
+    public RawImage targetRawImage; 
 
     [Header("Animation States")]
+    // sequences with each weapon animation
     public Texture[] Reloadframes;
     public Texture[] shootframes;
     public Texture[] slideframes;
 
-    // Temporary array used to hold whatever animation is currently active
+    // temporary array used to hold whatever animation is currently active
     private Texture[] animationFrames; 
 
     [Header("Settings")]
-    public float frameRate = 0.1f;    // Time delay between each frame[cite: 2]
-    public bool loop = true;          // Should the animation loop?[cite: 2]
+    // time delay between each frame
+    public float frameRate = 0.1f;    
+
+    public bool loop = true;          
 
     public void Start()
     {
@@ -28,21 +38,21 @@ public class ViewmodelAnimation : MonoBehaviour
         }
     }
 
-    // Call this to play the reload animation
+    // selects and plays weapons reload animation
     public void PlayReloadAnimation()
     {
         animationFrames = Reloadframes;
         PlayCustomAnimation();
     }
 
-    // Call this to play the shooting animation
+    // selects and plays weapon shooing animation
     public void PlayShootAnimation()
     {
         animationFrames = shootframes;
         PlayCustomAnimation();
     }
 
-    // Call this to play the sliding animation
+    // selects and plays sliding animation without interupting reload
     public void PlaySlideAnimation()
     {
         if (animationFrames == Reloadframes) return;
@@ -50,6 +60,7 @@ public class ViewmodelAnimation : MonoBehaviour
         PlayCustomAnimation();
     }
 
+    // plays selected animation if texture sequence exists
     public void PlayCustomAnimation()
     {
         if (animationFrames != null && animationFrames.Length > 0)
@@ -60,33 +71,36 @@ public class ViewmodelAnimation : MonoBehaviour
         }
     }
 
+    // displays animation coroutine
     private IEnumerator PlayAnimationCoroutine()
     {
-        int index = 0; //[cite: 2]
+        // begins from first fram in list
+        int index = 0;
 
         while (true)
         {
-            // Set the current texture
-            targetRawImage.texture = animationFrames[index]; //[cite: 2]
+            // set the current texture
+            targetRawImage.texture = animationFrames[index]; 
 
-            // Move to the next frame
-            index++; //[cite: 2]
+            // ,ove to the next frame
+            index++; 
 
-            // Handle looping or stopping at the end[cite: 2]
+            // handle looping or stopping at the end
             if (index >= animationFrames.Length)
             {
-                if (loop) //[cite: 2]
+                if (loop) 
                 {
-                    index = 0; //[cite: 2]
+                    index = 0; 
                 }
                 else
                 {
+                    // Stop the coroutine if not looping
                     animationFrames = null;
-                    yield break; // Stop the coroutine if not looping[cite: 2]
+                    yield break;
                 }
             }
 
-            // Wait for the specified interval[cite: 2]
+            // Wait for the specified interval
             yield return new WaitForSeconds(frameRate);
         }
     }
